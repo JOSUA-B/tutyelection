@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thoothukudi Election Survey</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 320px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px;
+            margin: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🗳️ Thoothukudi Election Survey</h2>
+
+<!-- HOME -->
+<div id="home" class="box">
+    <button onclick="showVoter()">Voter</button>
+    <button onclick="showAdminLogin()">Admin</button>
+</div>
+
+<!-- VOTING -->
+<div id="votePage" class="box hidden">
+    <p>Select the party you support:</p>
+
+    <button onclick="vote('DMK')">DMK 🌤️</button>
+    <button onclick="vote('AIADMK')">AIADMK 🌱</button>
+    <button onclick="vote('TVK')">TVK ♥️💛</button>
+    <button onclick="vote('NTK')">NTK 👨‍🌾</button>
+</div>
+
+<!-- RESULT MESSAGE -->
+<div id="result" class="box hidden">
+    <h3>✅ Your vote has been updated</h3>
+    <p>The survey results will be announced on <b>23rd March</b></p>
+    <p>Please share to your friends and tell them to vote 🙌</p>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="box hidden">
+    <h3>Admin Login</h3>
+    <input type="password" id="adminPass" placeholder="Enter password"><br><br>
+    <button onclick="checkAdmin()">Login</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="box hidden">
+    <h3>📊 Survey Results</h3>
+    <p id="counts"></p>
+</div>
+
+<script>
+function showVoter() {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("votePage").classList.remove("hidden");
+}
+
+function showAdminLogin() {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("adminLogin").classList.remove("hidden");
+}
+
+function vote(party) {
+    let counts = JSON.parse(localStorage.getItem("counts")) || {
+        DMK: 0, AIADMK: 0, TVK: 0, NTK: 0
+    };
+
+    counts[party]++;
+    localStorage.setItem("counts", JSON.stringify(counts));
+
+    document.getElementById("votePage").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+}
+
+function checkAdmin() {
+    let pass = document.getElementById("adminPass").value;
+
+    if (pass === "tutycout") {
+        let counts = JSON.parse(localStorage.getItem("counts")) || {};
+
+        document.getElementById("counts").innerHTML =
+            "DMK: " + (counts.DMK || 0) + "<br>" +
+            "AIADMK: " + (counts.AIADMK || 0) + "<br>" +
+            "TVK: " + (counts.TVK || 0) + "<br>" +
+            "NTK: " + (counts.NTK || 0);
+
+        document.getElementById("adminLogin").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+    } else {
+        alert("Wrong password!");
+    }
+}
+</script>
+
+</body>
+</html>
